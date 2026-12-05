@@ -1,0 +1,77 @@
+{
+  "name": "dosya-arsivi",
+  "productName": "Dosya Arşivi",
+  "version": "1.2.0",
+  "description": "Dosya Arşivi: belgeleriniz bilgisayarınızda, düzenli ve aranabilir.",
+  "main": "main.js",
+  "author": "Dosya Arşivi",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "hazirla": "node hazirla.js",
+    "start": "node hazirla.js && electron .",
+    "dist": "node hazirla.js && electron-builder --win"
+  },
+  "devDependencies": {
+    "@fontsource-variable/nunito": "5.3.0",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "jszip": "3.10.1",
+    "mammoth": "1.13.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "3.11.174",
+    "resedit": "3.1.1",
+    "xlsx": "0.18.5"
+  },
+  "build": {
+    "appId": "tr.dosyaarsivi.program",
+    "productName": "Dosya Arşivi",
+    "copyright": "Dosya Arşivi",
+    "electronVersion": "45.6.1",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "ui/**/*",
+      "build/icon.png",
+      "build/rozet.png"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "Dosya Arsivi",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dosya Arşivi",
+      "uninstallDisplayName": "Dosya Arşivi",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Dosya-Arsivi-Kurulum-${version}.${ext}"
+    },
+    "afterPack": "./afterpack.js"
+  }
+}

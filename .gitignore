@@ -1,0 +1,7 @@
+node_modules/
+masaustu/ui/
+masaustu/dist/
+masaustu/kurulum/stage/
+*.log
+.DS_Store
+Thumbs.db
